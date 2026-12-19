@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yes or no</title>
+<meta name="claude:search" content="A playful one-screen page with a question and two buttons, Yes and No. Every press of No makes the Yes button grow bigger while No shrinks and pleads, until Yes fills the screen. Pressing Yes shows a celebration with falling hearts. Similar to the classic will-you-be-my-valentine prank page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ff4d6d,#3a0613);--ink:light-dark(#fff,#ffe3ea);--yes:light-dark(#fff,#ff4d6d);--yesink:light-dark(#d90429,#fff);--no:light-dark(#2b0a12,#1a0308)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Fredoka,system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{min-height:100%;display:grid;place-items:center;padding:24px 16px;text-align:center}
+.face{font-size:clamp(72px,18vw,140px);line-height:1;transition:transform .3s}
+h1{font-size:clamp(32px,7vw,52px);line-height:1.05;margin:16px 0 8px;font-weight:700;outline:none;border-radius:8px;padding:2px 8px}
+h1:focus{box-shadow:0 0 0 3px var(--ink)}
+.hint{font-size:13px;opacity:.75;margin:0 0 28px}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}
+button{font:700 20px Fredoka,system-ui,sans-serif;border:0;border-radius:999px;cursor:pointer;min-height:44px;padding:12px 32px;transition:font-size .25s,padding .25s,transform .15s}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+button:active{transform:scale(.96)}
+#yes{background:var(--yes);color:var(--yesink);box-shadow:0 8px 0 rgba(0,0,0,.18)}
+#no{background:var(--no);color:#fff}
+#done{display:none}
+#done h1{font-size:clamp(40px,10vw,72px)}
+.heart{position:fixed;top:-40px;font-size:28px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+<main>
+  <div id="ask">
+    <div class="face" id="face">🥺</div>
+    <h1 id="q" contenteditable="true" spellcheck="false">Will you let us happen?</h1>
+    <p class="hint">Tap the question to change it</p>
+    <div class="row">
+      <button id="yes" type="button">Yes</button>
+      <button id="no" type="button">No</button>
+    </div>
+  </div>
+  <div id="done">
+    <div class="face">🥰</div>
+    <h1>Yaaay!</h1>
+    <p>I knew you'd say yes.</p>
+    <button id="again" type="button" style="background:var(--no);color:#fff">Start over</button>
+  </div>
+</main>
+<script>
+{
+  const lines=['No','Are you sure?','Really sure?','Think again!','Last chance!','Pretty please?','You might regret this','Don\'t do this to me','I\'m going to cry…','You\'re breaking my heart','Okay, now just press Yes'];
+  const faces=['🥺','😟','😢','😭','💔','😿'];
+  const $=id=>document.getElementById(id);
+  const yes=$('yes'),no=$('no'),q=$('q');
+  let st={n:0,said:false,q:q.textContent};
+
+  function draw(){
+    const n=st.n;
+    yes.style.fontSize=(20+n*14)+'px';
+    yes.style.padding=(12+n*6)+'px '+(32+n*14)+'px';
+    no.textContent=lines[Math.min(n,lines.length-1)];
+    no.style.fontSize=Math.max(13,20-n*1.2)+'px';
+    no.style.display=n>=14?'none':'';
+    $('face').textContent=faces[Math.min(Math.floor(n/2),faces.length-1)];
+    if(q.textContent!==st.q)q.textContent=st.q;
+    $('ask').style.display=st.said?'none':'';
+    $('done').style.display=st.said?'block':'none';
+  }
+
+  function hearts(){
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    const set=['❤️','💖','💕','💘','💗'];
+    for(let i=0;i<40;i++){
+      const h=document.createElement('span');
+      h.className='heart';
+      h.textContent=set[i%set.length];
+      h.style.left=Math.random()*100+'vw';
+      h.style.animationDuration=(2.5+Math.random()*2.5)+'s';
+      h.style.animationDelay=Math.random()*1.5+'s';
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),6500);
+    }
+  }
+
+  no.addEventListener('click',()=>{st.n++;draw()});
+  yes.addEventListener('click',()=>{st.said=true;draw();hearts()});
+  $('again').addEventListener('click',()=>{st.n=0;st.said=false;draw()});
+  q.addEventListener('input',()=>{st.q=q.textContent});
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();q.blur()}});
+
+  window.claude?.hot?.snapshot?.(()=>st);
+  const start=d=>{if(d&&typeof d.n==='number')st={...st,...d};draw()};
+  window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
