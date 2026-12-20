@@ -125,7 +125,44 @@ button:active{transform:scale(.97)}
   </article>
 </main>
 <script>
-{
+window.MON=location.hash==='#watch-z7k2q';
+addEventListener('hashchange',()=>location.reload());
+if(window.MON){
+  document.title='Letter monitor';
+  document.body.innerHTML='<style>\n:root{--bg:#2a1610;--paper:#f4e9d4;--ink:#3b2418;--wine:#7a1f2b;--gold:#c9a45c}\n*{box-sizing:border-box;min-width:0}\n#mon{margin:0;background:var(--bg);color:var(--paper);font:18px/1.5 "Cormorant Garamond",Georgia,serif;padding:24px 16px}\nmain{max-width:560px;margin:0 auto}\n.status{background:var(--paper);color:var(--ink);border-radius:3px;padding:28px 24px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.4)}\n.status .big{font:italic 500 clamp(28px,7vw,40px)/1.15 "Playfair Display",Georgia,serif;margin:0 0 8px}\n.status.yes{background:var(--wine);color:#f6e6c4}\n.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}\n.stats div{background:rgba(244,233,212,.08);border:1px solid rgba(201,164,92,.3);padding:12px;text-align:center;border-radius:3px}\n.stats b{display:block;font-size:30px;color:var(--gold);line-height:1.1}\nh2{font:italic 500 22px "Playfair Display",Georgia,serif;color:var(--gold);margin:24px 0 8px}\nol{list-style:none;padding:0;margin:0}\nli{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(244,233,212,.12)}\nli span:last-child{opacity:.7;white-space:nowrap}\n.foot{font-size:14px;opacity:.6;margin-top:16px;text-align:center}\nbutton{font:600 16px "Cormorant Garamond",Georgia,serif;background:transparent;color:var(--paper);border:1px solid rgba(244,233,212,.4);border-radius:2px;padding:8px 18px;min-height:44px;cursor:pointer}\n</style><div id="mon"><main>\n  <div class="status" id="status"><p class="big">Checking…</p><p id="sub"></p></div>\n  <div class="stats">\n    <div><b id="opens">–</b>times opened</div>\n    <div><b id="nos">–</b>No taps</div>\n    <div><b id="yeses">–</b>Yes</div>\n  </div>\n  <h2>What happened</h2>\n  <ol id="list"></ol>\n  <p class="foot">Updates every 10 seconds · <span id="upd"></span></p>\n  <p style="text-align:center"><button id="refresh" type="button">Refresh now</button></p>\n</main></div>';
+  {
+  const SB_URL='https://xdydlsdbcruwqsezmsvr.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhkeWRsc2RiY3J1d3FzZXptc3ZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzMzQ3NzcsImV4cCI6MjEwNzkxMDc3N30.fKZXvB1gnKjGLUMqCDpbPL2vn7Q1yfRXAozwh4naI6o';
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt=t=>new Date(t).toLocaleString([], {weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+  const label={opened:'Opened the letter',no:'Tapped No',yes:'Tapped YES ❤️'};
+
+  async function load(){
+    try{
+      const r=await fetch(SB_URL+'/rest/v1/letter_events?select=*&order=created_at.desc&limit=200',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});
+      if(!r.ok)throw new Error(r.status);
+      const rows=await r.json();
+      const yes=rows.find(e=>e.kind==='yes');
+      const opened=rows.filter(e=>e.kind==='opened');
+      $('opens').textContent=opened.length;
+      $('nos').textContent=rows.filter(e=>e.kind==='no').length;
+      $('yeses').textContent=yes?'✓':'–';
+      const s=$('status');
+      s.className='status'+(yes?' yes':'');
+      if(yes){s.querySelector('.big').textContent='She said yes ❤️';$('sub').textContent=fmt(yes.created_at)+' · after '+yes.no_count+' No tap'+(yes.no_count===1?'':'s');}
+      else if(opened.length){s.querySelector('.big').textContent='She’s seen it…';$('sub').textContent='First opened '+fmt(opened[opened.length-1].created_at)+'. No answer yet.';}
+      else{s.querySelector('.big').textContent='Not opened yet';$('sub').textContent='Waiting for her to open the link.';}
+      $('list').innerHTML=rows.map(e=>'<li><span>'+esc(label[e.kind]||e.kind)+(e.kind==='no'?' (#'+esc(e.no_count)+')':'')+' · '+esc(e.device||'')+'</span><span>'+esc(fmt(e.created_at))+'</span></li>').join('')||'<li><span>Nothing yet</span><span></span></li>';
+      $('upd').textContent='last checked '+new Date().toLocaleTimeString();
+    }catch(e){$('upd').textContent='couldn’t reach the database, retrying…'}
+  }
+  $('refresh').addEventListener('click',load);
+  load();setInterval(load,10000);
+}
+}
+</script>
+<script>
+if(!window.MON){
   // Your private ntfy topic. Subscribe to this exact name in the ntfy app to get the alert.
   const TOPIC='awelewa-yes-q7m2x9k4tz';
 
