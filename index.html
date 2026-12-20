@@ -4,90 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yes or no</title>
-<meta name="claude:search" content="A playful one-screen page with a question and two buttons, Yes and No. Every press of No makes the Yes button grow bigger while No shrinks and pleads, until Yes fills the screen. Pressing Yes shows a celebration with falling hearts. Similar to the classic will-you-be-my-valentine prank page.">
+<meta name="claude:search" content="A vintage, letter-style page that asks one question with Yes and No buttons. Each press of No makes Yes grow larger while No shrinks and pleads. Pressing Yes reveals a handwritten-style love note on aged paper with a wax seal and gently falling hearts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ff4d6d,#3a0613);--ink:light-dark(#fff,#ffe3ea);--yes:light-dark(#fff,#ff4d6d);--yesink:light-dark(#d90429,#fff);--no:light-dark(#2b0a12,#1a0308)}
+:root{color-scheme:light dark;--bg:#2a1610;--glow:#5a2a1c;--paper:light-dark(#f4e9d4,#e9dcc2);--ink:#3b2418;--wine:#7a1f2b;--gold:#c9a45c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Fredoka,system-ui,sans-serif;overflow:hidden}
+html,body{min-height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,var(--glow),var(--bg) 70%) fixed var(--bg);color:var(--ink);font:19px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-main{min-height:100%;display:grid;place-items:center;padding:24px 16px;text-align:center}
-.face{font-size:clamp(72px,18vw,140px);line-height:1;transition:transform .3s}
-h1{font-size:clamp(32px,7vw,52px);line-height:1.05;margin:16px 0 8px;font-weight:700;outline:none;border-radius:8px;padding:2px 8px}
-h1:focus{box-shadow:0 0 0 3px var(--ink)}
-.hint{font-size:13px;opacity:.75;margin:0 0 28px}
-.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}
-button{font:700 20px Fredoka,system-ui,sans-serif;border:0;border-radius:999px;cursor:pointer;min-height:44px;padding:12px 32px;transition:font-size .25s,padding .25s,transform .15s}
-button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-button:active{transform:scale(.96)}
-#yes{background:var(--yes);color:var(--yesink);box-shadow:0 8px 0 rgba(0,0,0,.18)}
-#no{background:var(--no);color:#fff}
-#done{display:none}
-#done h1{font-size:clamp(40px,10vw,72px)}
-.heart{position:fixed;top:-40px;font-size:28px;pointer-events:none;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+main{min-height:100vh;display:grid;place-items:center;padding:32px 16px}
+.letter{position:relative;width:min(100%,560px);background:var(--paper);padding:56px clamp(24px,6vw,56px) 48px;text-align:center;border-radius:3px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 80px rgba(120,80,40,.22)}
+.letter::before{content:"";position:absolute;inset:12px;border:1px solid rgba(122,31,43,.35);outline:1px solid rgba(122,31,43,.18);outline-offset:4px;pointer-events:none}
+.seal{width:68px;height:68px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a33343,var(--wine) 60%,#4d0f18);color:#f3d9a8;display:grid;place-items:center;font:28px "Pinyon Script",cursive;box-shadow:0 4px 10px rgba(0,0,0,.3),inset 0 0 0 5px rgba(0,0,0,.12)}
+.eyebrow{font-style:italic;color:var(--wine);margin:0 0 6px;font-size:18px}
+h1{font:italic 500 clamp(32px,7vw,48px)/1.1 "Playfair Display",Georgia,serif;margin:0 0 32px;color:var(--ink)}
+.rule{width:120px;height:1px;background:var(--wine);opacity:.4;margin:0 auto 32px}
+.row{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center}
+button{font:600 20px "Cormorant Garamond",Georgia,serif;letter-spacing:.02em;cursor:pointer;min-height:44px;padding:10px 34px;border-radius:2px;transition:font-size .3s,padding .3s,transform .15s}
+button:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+button:active{transform:scale(.97)}
+#yes{background:var(--wine);color:#f6e6c4;border:1px solid #5a1520;box-shadow:0 6px 14px rgba(90,21,32,.35),inset 0 0 0 3px rgba(201,164,92,.35)}
+#no{background:transparent;color:var(--ink);border:1px solid rgba(59,36,24,.5)}
+#done{display:none;text-align:left}
+#done .seal{margin-bottom:24px}
+#done h2{font:italic 500 clamp(26px,5.5vw,34px)/1.2 "Playfair Display",Georgia,serif;text-align:center;margin:0 0 24px;color:var(--wine)}
+#done p{margin:0 0 18px}
+.sign{font:clamp(34px,8vw,44px)/1.2 "Pinyon Script",cursive;color:var(--wine);text-align:center;margin-top:28px!important}
+.heart{position:fixed;top:-30px;color:var(--gold);pointer-events:none;animation:fall linear forwards;opacity:.85}
+@keyframes fall{to{transform:translateY(110vh) rotate(200deg)}}
+.fade{animation:in .9s ease both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
 </style>
 <main>
-  <div id="ask">
-    <div class="face" id="face">🥺</div>
-    <h1 id="q" style="margin-bottom:28px">Will you let us happen?</h1>
-    <div class="row">
-      <button id="yes" type="button">Yes</button>
-      <button id="no" type="button">No</button>
+  <article class="letter">
+    <div id="ask">
+      <div class="seal" aria-hidden="true">Z</div>
+      <p class="eyebrow" id="note">The letter brought you here, if I may ask again</p>
+      <h1>Will you let us happen?</h1>
+      <div class="rule"></div>
+      <div class="row">
+        <button id="yes" type="button">Yes</button>
+        <button id="no" type="button">No</button>
+      </div>
     </div>
-  </div>
-  <div id="done">
-    <div class="face">🥰</div>
-    <h1>Yaaay!</h1>
-    <p>I knew you'd say yes.</p>
-    <button id="again" type="button" style="background:var(--no);color:#fff">Start over</button>
-  </div>
+    <div id="done">
+      <div class="seal" aria-hidden="true">Z</div>
+      <h2>Wait, so I get to call you mine now? 🥹❤️</h2>
+      <p>Zainab, I honestly don’t know how to explain how happy this makes me, but I promise to make this worth it.</p>
+      <p>Here’s to us, to the beautiful memories we’ll make, the things we’ll learn about each other, and all the little moments in between.</p>
+      <p class="sign">I’m glad it’s you, Awelewa. ❤️</p>
+    </div>
+  </article>
 </main>
 <script>
 {
-  const lines=['No','Are you sure?','Really sure?','Think again!','Last chance!','Pretty please?','You might regret this','Don\'t do this to me','I\'m going to cry…','You\'re breaking my heart','Okay, now just press Yes'];
-  const faces=['🥺','😟','😢','😭','💔','😿'];
+  // Your private ntfy topic. Subscribe to this exact name in the ntfy app to get the alert.
+  const TOPIC='awelewa-yes-q7m2x9k4tz';
+
+  const lines=['No','Are you sure?','Truly certain?','Kindly reconsider','A gentleman pleads…','Just one more thought?','My heart, madam…','You wound me','I shall wait right here','Please, Zainab','The Yes button is lovely, no?'];
+  const notes=['The letter brought you here, if I may ask again','Ah, perhaps you misclicked','I will ask again, politely','Take your time, I’m patient','I’m not going anywhere','The answer is right there'];
   const $=id=>document.getElementById(id);
-  const yes=$('yes'),no=$('no'),q=$('q');
-  let st={n:0,said:false};
+  const yes=$('yes'),no=$('no');
+  let st={n:0,said:false},sent=false;
 
   function draw(){
     const n=st.n;
-    yes.style.fontSize=(20+n*14)+'px';
-    yes.style.padding=(12+n*6)+'px '+(32+n*14)+'px';
+    yes.style.fontSize=(20+n*12)+'px';
+    yes.style.padding=(10+n*5)+'px '+(34+n*12)+'px';
     no.textContent=lines[Math.min(n,lines.length-1)];
-    no.style.fontSize=Math.max(13,20-n*1.2)+'px';
-    no.style.display=n>=14?'none':'';
-    $('face').textContent=faces[Math.min(Math.floor(n/2),faces.length-1)];
+    no.style.fontSize=Math.max(14,20-n)+'px';
+    no.style.display=n>=13?'none':'';
+    $('note').textContent=notes[Math.min(Math.floor(n/2),notes.length-1)];
     $('ask').style.display=st.said?'none':'';
     $('done').style.display=st.said?'block':'none';
   }
 
   function hearts(){
     if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-    const set=['❤️','💖','💕','💘','💗'];
-    for(let i=0;i<40;i++){
+    for(let i=0;i<28;i++){
       const h=document.createElement('span');
       h.className='heart';
-      h.textContent=set[i%set.length];
+      h.textContent='❤';
       h.style.left=Math.random()*100+'vw';
-      h.style.animationDuration=(2.5+Math.random()*2.5)+'s';
-      h.style.animationDelay=Math.random()*1.5+'s';
+      h.style.fontSize=(14+Math.random()*16)+'px';
+      h.style.animationDuration=(5+Math.random()*4)+'s';
+      h.style.animationDelay=Math.random()*3+'s';
       document.body.appendChild(h);
-      setTimeout(()=>h.remove(),6500);
+      setTimeout(()=>h.remove(),12500);
     }
   }
 
+  function notify(){
+    if(sent)return;sent=true;
+    const when=new Date().toLocaleString();
+    const msg='She said YES ❤️ after pressing No '+st.n+' time'+(st.n===1?'':'s')+'. ('+when+')';
+    try{
+      fetch('https://ntfy.sh/',{method:'POST',keepalive:true,body:JSON.stringify({topic:TOPIC,title:'Zainab said yes',message:msg,tags:['heart'],priority:5})}).catch(()=>{});
+    }catch(e){}
+  }
+
   no.addEventListener('click',()=>{st.n++;draw()});
-  yes.addEventListener('click',()=>{st.said=true;draw();hearts()});
-  $('again').addEventListener('click',()=>{st.n=0;st.said=false;draw()});
+  yes.addEventListener('click',()=>{
+    st.said=true;draw();
+    $('done').classList.add('fade');
+    scrollTo({top:0,behavior:'smooth'});
+    hearts();notify();
+  });
 
   window.claude?.hot?.snapshot?.(()=>st);
   const start=d=>{if(d&&typeof d.n==='number')st={...st,...d};draw()};
