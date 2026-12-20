@@ -108,6 +108,15 @@ button:active{transform:scale(.97)}
     // which browsers don't block for cross-site reasons.
     const url='https://ntfy.sh/'+TOPIC+'/publish?title='+encodeURIComponent('Zainab said yes')+'&message='+encodeURIComponent(msg)+'&tags=heart&priority=5&t='+Date.now();
     try{const img=new Image();img.src=url;window._ping=img}catch(e){}
+
+    // Email alert through Web3Forms. Paste the access key they emailed you between the quotes.
+    const WEB3FORMS_KEY='PASTE_YOUR_KEY_HERE';
+    try{
+      fetch('https://api.web3forms.com/submit',{method:'POST',keepalive:true,
+        headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'Zainab said yes ❤️',from_name:'Your letter',message:msg})
+      }).catch(()=>{});
+    }catch(e){}
   }
 
   no.addEventListener('click',()=>{st.n++;draw()});
