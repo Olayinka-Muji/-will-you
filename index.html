@@ -37,8 +37,7 @@ button:active{transform:scale(.96)}
 <main>
   <div id="ask">
     <div class="face" id="face">🥺</div>
-    <h1 id="q" contenteditable="true" spellcheck="false">Will you let us happen?</h1>
-    <p class="hint">Tap the question to change it</p>
+    <h1 id="q" style="margin-bottom:28px">Will you let us happen?</h1>
     <div class="row">
       <button id="yes" type="button">Yes</button>
       <button id="no" type="button">No</button>
@@ -57,7 +56,7 @@ button:active{transform:scale(.96)}
   const faces=['🥺','😟','😢','😭','💔','😿'];
   const $=id=>document.getElementById(id);
   const yes=$('yes'),no=$('no'),q=$('q');
-  let st={n:0,said:false,q:q.textContent};
+  let st={n:0,said:false};
 
   function draw(){
     const n=st.n;
@@ -67,7 +66,6 @@ button:active{transform:scale(.96)}
     no.style.fontSize=Math.max(13,20-n*1.2)+'px';
     no.style.display=n>=14?'none':'';
     $('face').textContent=faces[Math.min(Math.floor(n/2),faces.length-1)];
-    if(q.textContent!==st.q)q.textContent=st.q;
     $('ask').style.display=st.said?'none':'';
     $('done').style.display=st.said?'block':'none';
   }
@@ -90,8 +88,6 @@ button:active{transform:scale(.96)}
   no.addEventListener('click',()=>{st.n++;draw()});
   yes.addEventListener('click',()=>{st.said=true;draw();hearts()});
   $('again').addEventListener('click',()=>{st.n=0;st.said=false;draw()});
-  q.addEventListener('input',()=>{st.q=q.textContent});
-  q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();q.blur()}});
 
   window.claude?.hot?.snapshot?.(()=>st);
   const start=d=>{if(d&&typeof d.n==='number')st={...st,...d};draw()};
