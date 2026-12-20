@@ -31,7 +31,23 @@ button:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
 button:active{transform:scale(.97)}
 #yes{background:var(--wine);color:#f6e6c4;border:1px solid #5a1520;box-shadow:0 6px 14px rgba(90,21,32,.35),inset 0 0 0 3px rgba(201,164,92,.35)}
 #no{background:transparent;color:var(--ink);border:1px solid rgba(59,36,24,.5)}
-#done{display:none;text-align:left}
+#intro p{margin:0 0 18px}
+#intro>*{opacity:0;animation:rise 1.4s ease forwards;animation-delay:var(--d,0s)}
+#intro>.seal{animation:stamp .8s cubic-bezier(.3,1.5,.5,1) forwards}
+#intro.skip>*{animation-delay:0s!important;animation-duration:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(16px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes stamp{from{opacity:0;transform:scale(2.4) rotate(-30deg)}to{opacity:1;transform:none}}
+#intro .rule{transform-origin:center}
+#intro .tap{font-size:14px;font-style:italic;opacity:.55;margin:0}
+@media (prefers-reduced-motion:reduce){#intro>*{opacity:1}}
+#intro .hausa{font-style:italic;color:var(--wine);font-size:20px}
+#intro .salute{font:30px/1.2 "Pinyon Script",cursive;color:var(--wine);margin:26px 0 14px}
+#intro .charm{font:italic 500 24px "Playfair Display",Georgia,serif}
+#intro .trans{font-style:italic;font-size:17px;opacity:.8}
+#intro .rule{margin:28px auto 24px}
+#go{background:var(--wine);color:#f6e6c4;border:1px solid #5a1520;box-shadow:inset 0 0 0 3px rgba(201,164,92,.35)}
+#ask,#done{display:none}
+#done{text-align:left}
 #done .seal{margin-bottom:24px}
 #done h2{font:italic 500 clamp(26px,5.5vw,34px)/1.2 "Playfair Display",Georgia,serif;text-align:center;margin:0 0 24px;color:var(--wine)}
 #done p{margin:0 0 18px}
@@ -41,8 +57,54 @@ button:active{transform:scale(.97)}
 .fade{animation:in .9s ease both}
 @keyframes in{from{opacity:0;transform:translateY(12px)}}
 </style>
+<style>
+#env{display:grid;justify-items:center;gap:22px;transition:opacity .6s,transform .6s}
+#env.gone{opacity:0;transform:translateY(-20px) scale(.97)}
+.env{position:relative;perspective:900px;width:min(88vw,420px);aspect-ratio:3/2;cursor:pointer;border:0;padding:0;background:none;border-radius:4px;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.env:focus-visible{outline:2px solid var(--gold);outline-offset:8px}
+.env>div{position:absolute;inset:0;border-radius:4px}
+.env .back{background:#d9c29a}
+.env .paper{inset:6% 7% 10%;background:var(--paper);border-radius:2px;transition:transform 1s ease .55s;box-shadow:inset 0 0 30px rgba(120,80,40,.2)}
+.env .paper::before{content:"";position:absolute;inset:18% 14% auto;height:40%;background:repeating-linear-gradient(transparent 0 14px,rgba(59,36,24,.18) 14px 15px)}
+.env .front{background:linear-gradient(160deg,#ecdcbc,#e2cda4);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:2}
+.env .front span{position:absolute;bottom:13%;left:0;right:0;text-align:center;font:clamp(28px,7vw,38px) "Pinyon Script",cursive;color:var(--wine)}
+.env .flap{height:62%;background:linear-gradient(#d4bb8f,#cdb283);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:3;transition:transform .7s ease,z-index 0s .35s}
+.env .wax{position:absolute;left:50%;top:62%;width:58px;height:58px;margin:-29px 0 0 -29px;z-index:4;transition:opacity .3s,transform .3s}
+.env .wax .seal{width:58px;height:58px;margin:0;font-size:24px}
+.env.open{animation:none}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .wax{opacity:0;transform:scale(1.4)}
+.env.open .paper{transform:translateY(-38%)}
+.hint{color:#e9d3a6;font-style:italic;font-size:18px;margin:0;animation:pulse 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(-.6deg)}}
+@keyframes pulse{50%{opacity:.45}}
+.letter.hidden{display:none}
+</style>
 <main>
-  <article class="letter">
+  <div id="env">
+    <button class="env" id="envBtn" type="button" aria-label="Open the letter">
+      <div class="back"></div>
+      <div class="paper"></div>
+      <div class="front"><span>For Zainab</span></div>
+      <div class="flap"></div>
+      <div class="wax"><div class="seal" aria-hidden="true">Z</div></div>
+    </button>
+    <p class="hint">Tap to open</p>
+  </div>
+  <article class="letter hidden" id="letter">
+    <div id="intro">
+      <div class="seal" aria-hidden="true">Z</div>
+      <p class="hausa">Kauna ne na baki, yar gata,<br>Ki taimaka kiyi amsawa.</p>
+      <p class="salute">My dear Awelewa,</p>
+      <p>The one whose elegance cannot be captured in words,<br>whose beauty can only be sung about by the nightingale.</p>
+      <p class="charm">You have charmed me.</p>
+      <p>If I gathered the finest of poets, they’d retire their pens. For what good are words when their subject is beyond description?</p>
+      <p class="salute">Zainab.</p>
+      <p class="hausa">Toh ki tausaya don Allah gani,<br>Nidai burina ki gane cewa ni mai son ki ne.</p>
+      <p class="trans">(Have mercy on me, I beg you.<br>All I wish is for you to understand<br>that I am a man who loves you.)</p>
+      <div class="rule"></div>
+      <button id="go" type="button">Read on</button>
+    </div>
     <div id="ask">
       <div class="seal" aria-hidden="true">Z</div>
       <p class="eyebrow" id="note">The letter brought you here, if I may ask again</p>
@@ -71,7 +133,7 @@ button:active{transform:scale(.97)}
   const notes=['The letter brought you here, if I may ask again','Ah, perhaps you misclicked','I will ask again, politely','Take your time, I’m patient','I’m not going anywhere','The answer is right there'];
   const $=id=>document.getElementById(id);
   const yes=$('yes'),no=$('no');
-  let st={n:0,said:false},sent=false;
+  let st={n:0,said:false,read:false,opened:false},sent=false;
 
   function draw(){
     const n=st.n;
@@ -81,7 +143,11 @@ button:active{transform:scale(.97)}
     no.style.fontSize=Math.max(14,20-n)+'px';
     no.style.display=n>=13?'none':'';
     $('note').textContent=notes[Math.min(Math.floor(n/2),notes.length-1)];
-    $('ask').style.display=st.said?'none':'';
+    const sealed=!st.opened&&!st.read&&!st.said;
+    $('env').style.display=sealed?'':'none';
+    $('letter').classList.toggle('hidden',sealed);
+    $('intro').style.display=!st.read&&!st.said?'block':'none';
+    $('ask').style.display=st.read&&!st.said?'block':'none';
     $('done').style.display=st.said?'block':'none';
   }
 
@@ -108,20 +174,47 @@ button:active{transform:scale(.97)}
     // which browsers don't block for cross-site reasons.
     const url='https://ntfy.sh/'+TOPIC+'/publish?title='+encodeURIComponent('Zainab said yes')+'&message='+encodeURIComponent(msg)+'&tags=heart&priority=5&t='+Date.now();
     try{const img=new Image();img.src=url;window._ping=img}catch(e){}
-
-    // Email alert through Web3Forms. Paste the access key they emailed you between the quotes.
-    const WEB3FORMS_KEY='PASTE_YOUR_KEY_HERE';
-    try{
-      fetch('https://api.web3forms.com/submit',{method:'POST',keepalive:true,
-        headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'Zainab said yes ❤️',from_name:'Your letter',message:msg})
-      }).catch(()=>{});
-    }catch(e){}
   }
 
-  no.addEventListener('click',()=>{st.n++;draw()});
+  // Logs to your Supabase database so the monitor page can show what happened.
+  const SB_URL='https://xdydlsdbcruwqsezmsvr.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhkeWRsc2RiY3J1d3FzZXptc3ZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzMzQ3NzcsImV4cCI6MjEwNzkxMDc3N30.fKZXvB1gnKjGLUMqCDpbPL2vn7Q1yfRXAozwh4naI6o';
+  const device=/iPhone|iPad/.test(navigator.userAgent)?'iPhone':/Android/.test(navigator.userAgent)?'Android':/Mac/.test(navigator.userAgent)?'Mac':/Windows/.test(navigator.userAgent)?'Windows':'Other';
+  function log(kind){
+    try{
+      fetch(SB_URL+'/rest/v1/letter_events',{method:'POST',keepalive:true,
+        headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},
+        body:JSON.stringify({kind,no_count:st.n,device})}).catch(()=>{});
+    }catch(e){}
+  }
+  log('opened');
+
+  // Reveal the intro one line at a time; longer pauses where a line should land.
+  const pause={charm:1.2,salute:.6};
+  let d=0;
+  [...$('intro').children].forEach((el,i)=>{
+    if(i)d+=1.1+(pause[el.className]||0);
+    el.style.setProperty('--d',d+'s');
+  });
+  // A tap on the letter shows the rest at once.
+  $('intro').addEventListener('click',e=>{if(e.target.id!=='go')$('intro').classList.add('skip')});
+
+  // Envelope: flap lifts, seal breaks, letter slides up, then the poem begins.
+  let opening=false;
+  $('envBtn').addEventListener('click',()=>{
+    if(opening)return;opening=true;
+    $('envBtn').classList.add('open');
+    setTimeout(()=>$('env').classList.add('gone'),1700);
+    setTimeout(()=>{st.opened=true;draw();scrollTo(0,0)},2300);
+  });
+
+  $('go').addEventListener('click',()=>{
+    st.read=true;draw();
+    $('ask').classList.add('fade');
+    scrollTo({top:0,behavior:'smooth'});
+  });
+  no.addEventListener('click',()=>{st.n++;draw();log('no')});
   yes.addEventListener('click',()=>{
-    st.said=true;draw();
+    st.said=true;draw();log('yes');
     $('done').classList.add('fade');
     scrollTo({top:0,behavior:'smooth'});
     hearts();notify();
