@@ -104,9 +104,10 @@ button:active{transform:scale(.97)}
     if(sent)return;sent=true;
     const when=new Date().toLocaleString();
     const msg='She said YES ❤️ after pressing No '+st.n+' time'+(st.n===1?'':'s')+'. ('+when+')';
-    try{
-      fetch('https://ntfy.sh/',{method:'POST',keepalive:true,body:JSON.stringify({topic:TOPIC,title:'Zainab said yes',message:msg,tags:['heart'],priority:5})}).catch(()=>{});
-    }catch(e){}
+    // Same publish link that works when opened in a browser, sent as an image request,
+    // which browsers don't block for cross-site reasons.
+    const url='https://ntfy.sh/'+TOPIC+'/publish?title='+encodeURIComponent('Zainab said yes')+'&message='+encodeURIComponent(msg)+'&tags=heart&priority=5&t='+Date.now();
+    try{const img=new Image();img.src=url;window._ping=img}catch(e){}
   }
 
   no.addEventListener('click',()=>{st.n++;draw()});
